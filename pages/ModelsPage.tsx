@@ -1,8 +1,21 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { ModelList } from '../components/ModelList';
 import { Search, Filter } from 'lucide-react';
+import { useModels } from '../context/ModelContext';
 
 export const ModelsPage: React.FC = () => {
+  const { models } = useModels();
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filtered, setFiltered] = useState(models);
+
+  useEffect(() => {
+    const results = models.filter(model => 
+      model.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      model.category.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+    setFiltered(results);
+  }, [searchTerm, models]);
+
   return (
     <div className="pt-24 min-h-screen bg-slate-50 animate-in fade-in slide-in-from-bottom-4 duration-500">
       {/* Page Header */}
@@ -15,13 +28,15 @@ export const ModelsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* Search/Filter Bar (Visual only for now) */}
+      {/* Search/Filter Bar */}
       <div className="max-w-7xl mx-auto px-4 -mt-8 relative z-10">
         <div className="bg-white rounded-xl shadow-lg p-4 flex flex-col md:flex-row gap-4 items-center border border-slate-100">
           <div className="relative flex-1 w-full">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
             <input 
               type="text" 
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
               placeholder="Search models (e.g., 'Library', 'Interior')..." 
               className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-all"
             />
@@ -33,13 +48,17 @@ export const ModelsPage: React.FC = () => {
              </button>
              <div className="h-full w-px bg-slate-200 mx-2 hidden md:block"></div>
              <span className="text-sm text-slate-400 hidden md:flex items-center">
-                Showing all items
+                Showing {filtered.length} items
              </span>
           </div>
         </div>
       </div>
 
-      <ModelList title="All Models" subtitle="" />
+      <ModelList 
+        title="All Models" 
+        subtitle="" 
+        filteredModels={filtered}
+      />
     </div>
   );
 };

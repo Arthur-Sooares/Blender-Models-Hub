@@ -1,6 +1,6 @@
 import React from 'react';
 import { ModelCard } from './ModelCard';
-import { models } from '../data';
+import { useModels } from '../context/ModelContext'; // Use context
 import { Layers, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -8,14 +8,21 @@ interface ModelListProps {
   limit?: number;
   title?: string;
   subtitle?: string;
+  // Optional override for filtering
+  filteredModels?: any[];
 }
 
 export const ModelList: React.FC<ModelListProps> = ({ 
   limit, 
   title = "Available Model Packs",
-  subtitle = "Browse our collection of high-quality architectural and structural assets. All models are optimized for Blender and free to use for educational purposes."
+  subtitle = "Browse our collection of high-quality architectural and structural assets. All models are optimized for Blender and free to use for educational purposes.",
+  filteredModels
 }) => {
-  const displayedModels = limit ? models.slice(0, limit) : models;
+  const { models } = useModels(); // Get models from Context
+  
+  // Use passed filtered models OR the global context list
+  const sourceList = filteredModels || models;
+  const displayedModels = limit ? sourceList.slice(0, limit) : sourceList;
 
   return (
     <section className="py-24 bg-slate-50 relative">
@@ -38,6 +45,11 @@ export const ModelList: React.FC<ModelListProps> = ({
           {displayedModels.map((model) => (
             <ModelCard key={model.id} model={model} />
           ))}
+          {displayedModels.length === 0 && (
+            <div className="col-span-full text-center py-12 text-slate-500">
+              No models found.
+            </div>
+          )}
         </div>
 
         {/* Bottom CTA */}

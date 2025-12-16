@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Box, Download } from 'lucide-react';
+import { Menu, X, Box, Download, Settings } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 
 export const Navbar: React.FC = () => {
@@ -55,6 +55,17 @@ export const Navbar: React.FC = () => {
                 {link.label}
               </Link>
             ))}
+            
+            {/* Admin Link */}
+            <Link
+                to="/admin"
+                className={`text-sm font-medium transition-colors hover:text-brand-orange ${
+                  scrolled || !isHome ? 'text-slate-600' : 'text-white/90'
+                } ${location.pathname === '/admin' ? 'text-brand-orange font-bold' : ''}`}
+            >
+              Admin
+            </Link>
+
             <Link
               to="/models"
               className={`flex items-center space-x-2 px-4 py-2 rounded-full text-sm font-semibold transition-all ${
@@ -96,6 +107,13 @@ export const Navbar: React.FC = () => {
                 {link.label}
               </Link>
             ))}
+            <Link
+              to="/admin"
+              onClick={() => setIsOpen(false)}
+              className="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-brand-orange hover:bg-slate-50"
+            >
+              Admin Dashboard
+            </Link>
           </div>
         </div>
       )}
