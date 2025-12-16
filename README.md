@@ -8,60 +8,46 @@ This project serves as an open-source repository where students can share archit
 
 ## 🛠 Tech Stack
 
-This project uses a **No-Build** architecture using native ES Modules.
-*   **Core:** React 18 (via ESM)
-*   **Routing:** React Router DOM v6 (HashRouter)
-*   **Styling:** Tailwind CSS (via CDN with custom config)
+*   **Core:** React 18
+*   **Build Tool:** Vite
+*   **Routing:** React Router DOM v6
+*   **Styling:** Tailwind CSS
 *   **Icons:** Lucide React
 *   **Language:** TypeScript (TSX)
 
-**Note:** There is no `package.json` or `node_modules` required to run this in development mode. Dependencies are loaded directly from `esm.sh` via the Import Map in `index.html`.
-
 ## 🏃‍♂️ Getting Started
 
-Because this project uses ES Modules, you cannot simply double-click `index.html` (the browser will block imports due to CORS policies). You must serve it via a local HTTP server.
+This project requires **Node.js** (version 16 or higher) to compile the TypeScript and JSX files.
 
-### Option 1: VS Code (Recommended)
-1. Install the **Live Server** extension for VS Code.
-2. Open this folder in VS Code.
-3. Right-click `index.html` and select **"Open with Live Server"**.
-
-### Option 2: Terminal (Node.js)
-If you have Node.js installed, you can use `serve`:
+### 1. Install Dependencies
+Open your terminal in the project folder and run:
 
 ```bash
-# Run directly without installing
-npx serve .
+npm install
 ```
 
-### Option 3: Python
-If you have Python installed:
+### 2. Start Development Server
+To start the app locally:
 
 ```bash
-# Python 3
-python -m http.server 8000
+npm run dev
 ```
 
-Then open `http://localhost:8000` in your browser.
+Then open the URL shown in the terminal (usually `http://localhost:5173`).
 
 ## 📂 Project Structure
 
 ```text
 /
 ├── components/       # Reusable UI components
-│   ├── Navbar.tsx
-│   ├── Hero.tsx
-│   ├── ModelCard.tsx
-│   └── ...
-├── pages/           # Route views
-│   ├── Home.tsx
-│   ├── ModelsPage.tsx
-│   └── AboutPage.tsx
-├── data.ts          # Static database of models
-├── types.ts         # TypeScript interfaces
-├── App.tsx          # Main layout and routing
-├── index.tsx        # Entry point
-└── index.html       # Import maps and Tailwind config
+├── pages/            # Route views
+├── data.ts           # Static database of models
+├── types.ts          # TypeScript interfaces
+├── App.tsx           # Main layout and routing
+├── index.tsx         # Entry point
+├── index.html        # Main HTML file
+├── package.json      # Dependencies
+└── vite.config.ts    # Build configuration
 ```
 
 ## 🎨 Customization
@@ -70,21 +56,6 @@ Then open `http://localhost:8000` in your browser.
 1.  Open `data.ts`.
 2.  Add a new object to the `models` array following the `Model` interface structure.
 3.  The new model will automatically appear on the Home and Models pages.
-
-### Changing Theme Colors
-1.  Open `index.html`.
-2.  Locate the `tailwind.config` script block.
-3.  Update the hex codes in the `colors` section:
-
-```javascript
-colors: {
-  brand: {
-    orange: '#F5792A',
-    blue: '#265787',
-    dark: '#0F172A',
-  }
-}
-```
 
 ## 📝 License
 
