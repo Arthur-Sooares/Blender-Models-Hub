@@ -1,0 +1,45 @@
+import React from 'react';
+import { ModelList } from '../components/ModelList';
+import { Search, Filter } from 'lucide-react';
+
+export const ModelsPage: React.FC = () => {
+  return (
+    <div className="pt-24 min-h-screen bg-slate-50 animate-in fade-in slide-in-from-bottom-4 duration-500">
+      {/* Page Header */}
+      <div className="bg-slate-900 text-white py-16 px-4">
+        <div className="max-w-7xl mx-auto text-center">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Model Repository</h1>
+          <p className="text-slate-400 text-lg max-w-2xl mx-auto">
+            Browse, filter, and download 3D assets. All files are provided in .blend or .obj format inside standard ZIP archives.
+          </p>
+        </div>
+      </div>
+
+      {/* Search/Filter Bar (Visual only for now) */}
+      <div className="max-w-7xl mx-auto px-4 -mt-8 relative z-10">
+        <div className="bg-white rounded-xl shadow-lg p-4 flex flex-col md:flex-row gap-4 items-center border border-slate-100">
+          <div className="relative flex-1 w-full">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={20} />
+            <input 
+              type="text" 
+              placeholder="Search models (e.g., 'Library', 'Interior')..." 
+              className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-all"
+            />
+          </div>
+          <div className="flex gap-2 w-full md:w-auto">
+             <button className="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-3 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 font-medium">
+               <Filter size={18} />
+               Filter
+             </button>
+             <div className="h-full w-px bg-slate-200 mx-2 hidden md:block"></div>
+             <span className="text-sm text-slate-400 hidden md:flex items-center">
+                Showing all items
+             </span>
+          </div>
+        </div>
+      </div>
+
+      <ModelList title="All Models" subtitle="" />
+    </div>
+  );
+};
