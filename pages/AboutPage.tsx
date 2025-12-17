@@ -9,11 +9,11 @@ export const AboutPage: React.FC = () => {
       <div className="bg-brand-blue text-white py-20 px-4 pattern-grid-lg">
         <div className="max-w-4xl mx-auto text-center space-y-4">
           <span className="inline-block px-3 py-1 bg-brand-orange text-xs font-bold uppercase tracking-wider rounded-full mb-2">
-            Institutional Project
+            Projeto Institucional
           </span>
-          <h1 className="text-4xl md:text-5xl font-bold">About the Hub</h1>
+          <h1 className="text-4xl md:text-5xl font-bold">Sobre o Hub</h1>
           <p className="text-xl text-blue-100 max-w-2xl mx-auto">
-            Bridging the gap between academic theory and digital practice through Open Source 3D design.
+            Diminuindo a lacuna entre teoria acadêmica e prática digital através do design 3D Open Source.
           </p>
         </div>
       </div>
@@ -23,10 +23,10 @@ export const AboutPage: React.FC = () => {
         {/* Main Text */}
         <div className="prose prose-lg text-slate-600">
           <p>
-            The <strong>Blender Models Hub</strong> is an initiative by the Department of Architecture and Civil Engineering at IFNMG – Campus Januária. It serves as a centralized platform to showcase, archive, and distribute the digital work produced by our students.
+            O <strong>Blender Models Hub</strong> é uma iniciativa do Departamento de Arquitetura e Engenharia Civil do IFNMG – Campus Januária. Serve como uma plataforma centralizada para expor, arquivar e distribuir o trabalho digital produzido por nossos alunos.
           </p>
           <p>
-            Each model represents hours of dedication to learning photorealistic rendering, structural analysis, and parametric design. By making these assets free to download, we hope to assist other students, hobbyists, and professionals in their own creative journeys.
+            Cada modelo representa horas de dedicação ao aprendizado de renderização fotorrealista, análise estrutural e design paramétrico. Ao disponibilizar esses ativos gratuitamente para download, esperamos ajudar outros estudantes, entusiastas e profissionais em suas próprias jornadas criativas.
           </p>
         </div>
 
@@ -36,9 +36,9 @@ export const AboutPage: React.FC = () => {
             <div className="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-brand-orange mb-4">
               <GraduationCap size={28} />
             </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Academic Excellence</h3>
+            <h3 className="text-xl font-bold text-slate-900 mb-2">Excelência Acadêmica</h3>
             <p className="text-slate-600">
-              Models are reviewed by professors for technical accuracy and topological quality before publication.
+              Modelos são revisados por professores quanto à precisão técnica e qualidade topológica antes da publicação.
             </p>
           </div>
 
@@ -46,9 +46,9 @@ export const AboutPage: React.FC = () => {
             <div className="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-brand-blue mb-4">
               <Box size={28} />
             </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Blender Native</h3>
+            <h3 className="text-xl font-bold text-slate-900 mb-2">Nativo do Blender</h3>
             <p className="text-slate-600">
-              Optimized specifically for Blender Cycles and Eevee engines, with PBR textures packed and ready.
+              Otimizado especificamente para os motores Blender Cycles e Eevee, com texturas PBR empacotadas e prontas.
             </p>
           </div>
 
@@ -56,9 +56,9 @@ export const AboutPage: React.FC = () => {
             <div className="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-emerald-500 mb-4">
               <Share2 size={28} />
             </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Open License</h3>
+            <h3 className="text-xl font-bold text-slate-900 mb-2">Licença Aberta</h3>
             <p className="text-slate-600">
-              All content is released under Creative Commons (CC BY 4.0), allowing for free use and adaptation.
+              Todo o conteúdo é liberado sob Creative Commons (CC BY 4.0), permitindo uso gratuito e adaptação.
             </p>
           </div>
 
@@ -66,21 +66,21 @@ export const AboutPage: React.FC = () => {
             <div className="w-12 h-12 bg-white rounded-xl shadow-sm flex items-center justify-center text-purple-500 mb-4">
               <Users size={28} />
             </div>
-            <h3 className="text-xl font-bold text-slate-900 mb-2">Student Driven</h3>
+            <h3 className="text-xl font-bold text-slate-900 mb-2">Impulsionado por Alunos</h3>
             <p className="text-slate-600">
-              Maintained by the Student Union of Architecture, providing real-world web dev and 3D experience.
+              Mantido pelo Grêmio Estudantil de Arquitetura, proporcionando experiência real em desenvolvimento web e 3D.
             </p>
           </div>
         </div>
 
         {/* CTA */}
         <div className="bg-slate-900 rounded-2xl p-8 md:p-12 text-center text-white">
-          <h2 className="text-2xl font-bold mb-4">Want to contribute?</h2>
+          <h2 className="text-2xl font-bold mb-4">Quer contribuir?</h2>
           <p className="text-slate-400 mb-8 max-w-xl mx-auto">
-            If you are a student at IFNMG and have a model you'd like to share, contact the department coordination.
+            Se você é estudante do IFNMG e tem um modelo que gostaria de compartilhar, entre em contato com a coordenação do departamento.
           </p>
           <a href="mailto:contact@ifnmg.edu.br" className="inline-block bg-brand-orange hover:bg-orange-600 text-white font-semibold px-8 py-3 rounded-lg transition-colors">
-            Contact Coordination
+            Contatar Coordenação
           </a>
         </div>
       </div>

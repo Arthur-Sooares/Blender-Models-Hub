@@ -6,7 +6,7 @@ export interface Model {
   fileSize: string;
   author: string;
   dateAdded: string;
-  category: 'Structural' | 'Architectural' | 'Interior' | 'Landscape';
+  category: 'Estrutural' | 'Arquitetônico' | 'Interiores' | 'Paisagismo';
 }
 
 export interface NavItem {

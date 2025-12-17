@@ -21,9 +21,9 @@ export const ModelsPage: React.FC = () => {
       {/* Page Header */}
       <div className="bg-slate-900 text-white py-16 px-4">
         <div className="max-w-7xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Model Repository</h1>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Repositório de Modelos</h1>
           <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-            Browse, filter, and download 3D assets. All files are provided in .blend or .obj format inside standard ZIP archives.
+            Navegue, filtre e baixe ativos 3D. Todos os arquivos são fornecidos no formato .blend ou .obj dentro de arquivos ZIP padrão.
           </p>
         </div>
       </div>
@@ -37,25 +37,25 @@ export const ModelsPage: React.FC = () => {
               type="text" 
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Search models (e.g., 'Library', 'Interior')..." 
+              placeholder="Buscar modelos (ex: 'Biblioteca', 'Interiores')..." 
               className="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-blue/20 focus:border-brand-blue transition-all"
             />
           </div>
           <div className="flex gap-2 w-full md:w-auto">
              <button className="flex-1 md:flex-none flex items-center justify-center gap-2 px-6 py-3 border border-slate-200 rounded-lg text-slate-600 hover:bg-slate-50 font-medium">
                <Filter size={18} />
-               Filter
+               Filtrar
              </button>
              <div className="h-full w-px bg-slate-200 mx-2 hidden md:block"></div>
              <span className="text-sm text-slate-400 hidden md:flex items-center">
-                Showing {filtered.length} items
+                Mostrando {filtered.length} itens
              </span>
           </div>
         </div>
       </div>
 
       <ModelList 
-        title="All Models" 
+        title="Todos os Modelos" 
         subtitle="" 
         filteredModels={filtered}
       />

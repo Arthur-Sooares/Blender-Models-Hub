@@ -1,11 +1,14 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Box, Download, Settings } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Menu, X, Box, Download, LogIn, User as UserIcon, LogOut } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 export const Navbar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
+  const { user, logout } = useAuth();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,13 +18,19 @@ export const Navbar: React.FC = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Check if we are on the home page for specific styling or logic if needed
+  // Check if we are on the home page for specific styling
   const isHome = location.pathname === '/';
 
+  const handleLogout = () => {
+    logout();
+    navigate('/');
+    setIsOpen(false);
+  };
+
   const navLinks = [
-    { label: 'Home', href: '/' },
-    { label: 'Models', href: '/models' },
-    { label: 'About', href: '/about' },
+    { label: 'Início', href: '/' },
+    { label: 'Modelos', href: '/models' },
+    { label: 'Sobre', href: '/about' },
   ];
 
   return (
@@ -56,15 +65,38 @@ export const Navbar: React.FC = () => {
               </Link>
             ))}
             
-            {/* Admin Link */}
-            <Link
-                to="/admin"
-                className={`text-sm font-medium transition-colors hover:text-brand-orange ${
+            {/* Admin/User Link */}
+            {user ? (
+               <div className="flex items-center gap-4">
+                  <Link
+                    to="/admin"
+                    className={`text-sm font-medium transition-colors flex items-center gap-2 ${
+                      scrolled || !isHome ? 'text-slate-600' : 'text-white/90'
+                    } ${location.pathname === '/admin' ? 'text-brand-orange font-bold' : ''}`}
+                  >
+                    <UserIcon size={16} />
+                    {user.name.split(' ')[0]}
+                  </Link>
+                  <button 
+                    onClick={handleLogout}
+                    className={`text-sm font-medium transition-colors hover:text-red-500 ${
+                      scrolled || !isHome ? 'text-slate-600' : 'text-white/90'
+                    }`}
+                  >
+                    <LogOut size={16} />
+                  </button>
+               </div>
+            ) : (
+               <Link
+                to="/login"
+                className={`text-sm font-medium transition-colors hover:text-brand-orange flex items-center gap-1 ${
                   scrolled || !isHome ? 'text-slate-600' : 'text-white/90'
-                } ${location.pathname === '/admin' ? 'text-brand-orange font-bold' : ''}`}
-            >
-              Admin
-            </Link>
+                }`}
+              >
+                <LogIn size={16} />
+                Entrar
+              </Link>
+            )}
 
             <Link
               to="/models"
@@ -75,7 +107,7 @@ export const Navbar: React.FC = () => {
               }`}
             >
               <Download size={16} />
-              <span>Get Models</span>
+              <span>Baixar Modelos</span>
             </Link>
           </div>
 
@@ -107,13 +139,32 @@ export const Navbar: React.FC = () => {
                 {link.label}
               </Link>
             ))}
-            <Link
-              to="/admin"
-              onClick={() => setIsOpen(false)}
-              className="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-brand-orange hover:bg-slate-50"
-            >
-              Admin Dashboard
-            </Link>
+            
+            {user ? (
+              <>
+                 <Link
+                  to="/admin"
+                  onClick={() => setIsOpen(false)}
+                  className="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-brand-orange hover:bg-slate-50"
+                >
+                  Painel Admin ({user.name})
+                </Link>
+                <button
+                  onClick={handleLogout}
+                  className="w-full text-left px-3 py-3 rounded-md text-base font-medium text-red-600 hover:bg-red-50"
+                >
+                  Sair
+                </button>
+              </>
+            ) : (
+               <Link
+                to="/login"
+                onClick={() => setIsOpen(false)}
+                className="block px-3 py-3 rounded-md text-base font-medium text-slate-700 hover:text-brand-orange hover:bg-slate-50"
+              >
+                Entrar / Registrar
+              </Link>
+            )}
           </div>
         </div>
       )}

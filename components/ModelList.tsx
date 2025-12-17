@@ -14,8 +14,8 @@ interface ModelListProps {
 
 export const ModelList: React.FC<ModelListProps> = ({ 
   limit, 
-  title = "Available Model Packs",
-  subtitle = "Browse our collection of high-quality architectural and structural assets. All models are optimized for Blender and free to use for educational purposes.",
+  title = "Pacotes de Modelos Disponíveis",
+  subtitle = "Navegue pela nossa coleção de ativos arquitetônicos e estruturais de alta qualidade. Todos os modelos são otimizados para Blender e gratuitos para fins educacionais.",
   filteredModels
 }) => {
   const { models } = useModels(); // Get models from Context
@@ -47,7 +47,7 @@ export const ModelList: React.FC<ModelListProps> = ({
           ))}
           {displayedModels.length === 0 && (
             <div className="col-span-full text-center py-12 text-slate-500">
-              No models found.
+              Nenhum modelo encontrado.
             </div>
           )}
         </div>
@@ -56,13 +56,13 @@ export const ModelList: React.FC<ModelListProps> = ({
         {limit && (
           <div className="mt-16 text-center">
             <p className="text-slate-500 mb-6">
-              This is just a preview. Explore the full catalog for more.
+              Esta é apenas uma prévia. Explore o catálogo completo para mais.
             </p>
             <Link 
               to="/models"
               className="inline-flex items-center gap-2 px-6 py-3 border border-slate-300 text-slate-700 font-medium rounded-lg hover:bg-white hover:border-brand-blue hover:text-brand-blue transition-colors"
             >
-              View Full Archive
+              Ver Acervo Completo
               <ArrowRight size={18} />
             </Link>
           </div>

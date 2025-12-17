@@ -3,12 +3,14 @@ import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-d
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { ModelProvider } from './context/ModelContext';
+import { AuthProvider } from './context/AuthContext';
 
 // Pages
 import { Home } from './pages/Home';
 import { ModelsPage } from './pages/ModelsPage';
 import { AboutPage } from './pages/AboutPage';
 import { AdminPage } from './pages/AdminPage';
+import { LoginPage } from './pages/LoginPage';
 
 // Scroll to top wrapper
 const ScrollToTop = () => {
@@ -21,23 +23,26 @@ const ScrollToTop = () => {
 
 function App() {
   return (
-    <ModelProvider>
-      <Router>
-        <ScrollToTop />
-        <div className="min-h-screen bg-gray-50 font-sans selection:bg-brand-orange selection:text-white flex flex-col">
-          <Navbar />
-          <main className="flex-grow">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/models" element={<ModelsPage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/admin" element={<AdminPage />} />
-            </Routes>
-          </main>
-          <Footer />
-        </div>
-      </Router>
-    </ModelProvider>
+    <AuthProvider>
+      <ModelProvider>
+        <Router>
+          <ScrollToTop />
+          <div className="min-h-screen bg-gray-50 font-sans selection:bg-brand-orange selection:text-white flex flex-col">
+            <Navbar />
+            <main className="flex-grow">
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/models" element={<ModelsPage />} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="/admin" element={<AdminPage />} />
+                <Route path="/login" element={<LoginPage />} />
+              </Routes>
+            </main>
+            <Footer />
+          </div>
+        </Router>
+      </ModelProvider>
+    </AuthProvider>
   );
 }
 

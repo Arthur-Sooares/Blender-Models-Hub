@@ -8,12 +8,46 @@ interface ModelCardProps {
 
 export const ModelCard: React.FC<ModelCardProps> = ({ model }) => {
   const handleDownload = () => {
-    // Simulate download
+    // FIX: Previously this downloaded a fake ZIP containing text, which caused
+    // "Unknown format or damaged" errors on Windows/macOS.
+    // Now we download a valid .txt file with model metadata for demonstration purposes.
+    
+    const fileContent = `
+BLENDER MODELS HUB - DETALHES DO MODELO
+=======================================
+
+Título: ${model.title}
+Autor: ${model.author}
+Categoria: ${model.category}
+Data de Adição: ${model.dateAdded}
+Tamanho Original Estimado: ${model.fileSize}
+
+---------------------------------------
+NOTA DE DEMONSTRAÇÃO:
+Este é um aplicativo de demonstração frontend. 
+Em um ambiente de produção real com backend, este arquivo 
+seria o arquivo .zip ou .blend original do modelo 3D.
+
+Como não há servidor de armazenamento conectado, 
+geramos este arquivo de texto para confirmar que a 
+funcionalidade de download foi acionada com sucesso.
+---------------------------------------
+    `.trim();
+
+    const blob = new Blob([fileContent], { type: 'text/plain;charset=utf-8' });
+    const url = window.URL.createObjectURL(blob);
+    
     const link = document.createElement('a');
-    link.href = `data:text/plain;charset=utf-8,This is a dummy ZIP file for ${model.title}`;
-    link.download = `${model.title.replace(/\s+/g, '_')}_Model.zip`;
+    link.href = url;
+    // Using .txt extension ensures the OS opens it correctly without error
+    link.download = `${model.title.replace(/\s+/g, '_')}_Info.txt`;
+    
+    document.body.appendChild(link);
     link.click();
-    alert(`Downloading ${model.title}...`);
+    
+    // Cleanup
+    document.body.removeChild(link);
+    window.URL.revokeObjectURL(url);
   };
 
   return (
@@ -35,10 +69,10 @@ export const ModelCard: React.FC<ModelCardProps> = ({ model }) => {
         <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
            <button 
             onClick={handleDownload}
-            className="bg-brand-orange text-white px-6 py-2 rounded-full font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2"
+            className="bg-brand-orange text-white px-6 py-2 rounded-full font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform duration-300 flex items-center gap-2 hover:bg-orange-600"
            >
              <Download size={18} />
-             Quick Download
+             Download Info
            </button>
         </div>
       </div>
@@ -48,7 +82,7 @@ export const ModelCard: React.FC<ModelCardProps> = ({ model }) => {
         <h3 className="text-xl font-bold text-slate-800 mb-2 group-hover:text-brand-blue transition-colors">
           {model.title}
         </h3>
-        <p className="text-slate-500 text-sm mb-6 flex-1 leading-relaxed">
+        <p className="text-slate-500 text-sm mb-6 flex-1 leading-relaxed line-clamp-3">
           {model.description}
         </p>
 
@@ -74,7 +108,7 @@ export const ModelCard: React.FC<ModelCardProps> = ({ model }) => {
               onClick={handleDownload}
               className="text-brand-orange text-sm font-semibold hover:underline decoration-2 underline-offset-4 flex items-center gap-1"
             >
-              Download ZIP
+              Baixar Detalhes
               <Download size={14} />
             </button>
           </div>
