@@ -11,7 +11,7 @@ export const AboutPage: React.FC = () => {
           <span className="inline-block px-3 py-1 bg-brand-orange text-xs font-bold uppercase tracking-wider rounded-full mb-2">
             Projeto Institucional
           </span>
-          <h1 className="text-4xl md:text-5xl font-bold">Sobre o Hub</h1>
+          <h1 className="text-4xl md:text-5xl font-bold">Sobre o Projeto</h1>
           <p className="text-xl text-blue-100 max-w-2xl mx-auto">
             Diminuindo a lacuna entre teoria acadêmica e prática digital através do design 3D Open Source.
           </p>
