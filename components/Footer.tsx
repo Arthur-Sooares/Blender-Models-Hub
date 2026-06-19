@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, MapPin, Mail, Github, Globe } from 'lucide-react';
+import { BookOpen, MapPin, Mail, GitBranch, Globe } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
@@ -51,7 +51,7 @@ export const Footer: React.FC = () => {
             <h4 className="text-white font-semibold">Conecte-se</h4>
             <div className="flex gap-4">
               <a href="#" className="p-2 bg-slate-800 rounded-full hover:bg-brand-orange transition-colors text-white">
-                <Github size={20} />
+                <GitBranch size={20} />
               </a>
               <a href="#" className="p-2 bg-slate-800 rounded-full hover:bg-brand-orange transition-colors text-white">
                 <Mail size={20} />
